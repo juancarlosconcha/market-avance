@@ -111,16 +111,19 @@ class _LoginScreenState extends State<LoginScreen> {
                       _buildTextField(careerController, "Carrera", Icons.school_outlined),
                       _buildDateField(dobController, "Fecha de Nacimiento", Icons.cake, context), 
                     ],
+                    // --- CAMPO CORREO CON VALIDACIÓN EXCLUSIVA DE GMAIL ---
                     _buildTextField(
                       emailController, 
-                      "Ingrese su correo", 
+                      "Ingrese su correo (@gmail.com)", 
                       Icons.email,
                       validator: (val) {
-                        if (val == null || val.isEmpty) return "El correo es obligatorio";
-                        final emailRegex = RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$');
-                        if (!emailRegex.hasMatch(val)) {
-                          return "Formato inválido (Ej: estudiante@ua.cl)";
+                        if (val == null || val.trim().isEmpty) {
+                          return "El correo es obligatorio";
                         }
+                        if (!val.trim().toLowerCase().endsWith('@gmail.com')) {
+                          return "Solo se permiten correos @gmail.com";
+                        }
+                        
                         return null;
                       }
                     ),

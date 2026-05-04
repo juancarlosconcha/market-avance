@@ -632,8 +632,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  /// 3. PESTAÑA: PERFIL 
-  Widget _buildProfileTab(
+Widget _buildProfileTab(
     Color surfaceColor,
     Color textColor,
     Color mutedTextColor,
@@ -816,7 +815,41 @@ class _HomeScreenState extends State<HomeScreen> {
                         color: Colors.red,
                       ),
                     ),
-                    onTap: _signOut,
+                    onTap: () {
+                      showDialog(
+                        context: context,
+                        builder: (BuildContext context) {
+                          return AlertDialog(
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+                            title: const Row(
+                              children: [
+                                Icon(Icons.warning_amber_rounded, color: Color(0xFFAF0303)),
+                                SizedBox(width: 10),
+                                Text("Cerrar Sesión", style: TextStyle(color: Color(0xFFAF0303), fontWeight: FontWeight.bold)),
+                              ],
+                            ),
+                            content: const Text("¿Estás seguro de que deseas cerrar sesión en Marketplace UA?"),
+                            actions: [
+                              TextButton(
+                                onPressed: () => Navigator.of(context).pop(), // Solo cierra la nube
+                                child: const Text("CANCELAR", style: TextStyle(color: Colors.grey, fontWeight: FontWeight.bold)),
+                              ),
+                              ElevatedButton(
+                                onPressed: () async {
+                                  Navigator.of(context).pop(); 
+                                  await _signOut(); 
+                                },
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: const Color(0xFFAF0303),
+                                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+                                ),
+                                child: const Text("SÍ, SALIR", style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                              ),
+                            ],
+                          );
+                        },
+                      );
+                    },
                   ),
                 ],
               ),
